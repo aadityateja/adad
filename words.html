@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>WORDS — by the so-called human beings</title>
+<meta name="description" content="An ongoing investigation into the things humans have said. WORDS, a DRAVYA FIELD publication.">
+
+<style>
+@font-face {
+    font-family: "Edge";
+    src: url("assets/fonts/edge.ttf") format("truetype");
+    font-display: swap;
+}
+
+:root {
+    --bg: #080b12;
+    --surface: #101622;
+    --surface2: #151e2c;
+    --text: #e7eaf0;
+    --muted: #8490a2;
+    --line: #273143;
+    --accent: #e58c52;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+::selection {
+    background: var(--accent);
+    color: #080b12;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 72px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: "Edge", var(--sans);
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.nav-right {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.nav-right a:hover {
+    color: white;
+}
+
+.back-link {
+    color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 510px;
+    padding: 100px 8% 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "W";
+    position: absolute;
+    right: 8%;
+    top: 30px;
+    font-family: var(--serif);
+    font-size: clamp(300px, 42vw, 600px);
+    line-height: 1;
+    color: rgba(255,255,255,0.018);
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 26px;
+}
+
+.hero h1 {
+    font-family: "Edge", var(--sans);
+    font-size: clamp(70px, 14vw, 165px);
+    font-weight: normal;
+    letter-spacing: -5px;
+    line-height: .95;
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3vw, 31px);
+    font-style: italic;
+    color: #b3bdcc;
+    margin-top: 22px;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 430px;
+    margin-top: 34px;
+    line-height: 1.9;
+}
+
+/* FEATURED QUOTE */
+
+.featured {
+    padding: 85px 8%;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+.featured-content {
+    max-width: 1000px;
+}
+
+.featured blockquote {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.3vw, 54px);
+    line-height: 1.35;
+    letter-spacing: -.7px;
+}
+
+.featured blockquote::before {
+    content: "“";
+    color: var(--accent);
+}
+
+.featured blockquote::after {
+    content: "”";
+    color: var(--accent);
+}
+
+.quote-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.author {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.author span {
+    color: var(--muted);
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.read-link {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 5px;
+}
+
+/* ARCHIVE */
+
+.archive {
+    padding: 85px 8% 110px;
+}
+
+.archive-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.archive-heading h2 {
+    font-family: "Edge", var(--sans);
+    font-weight: normal;
+    font-size: clamp(35px, 6vw, 65px);
+}
+
+.archive-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 230px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filters {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 9px 15px;
+    cursor: pointer;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.filter:hover,
+.filter.active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.search {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    color: white;
+    padding: 9px 5px;
+    width: 190px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search:focus {
+    border-color: var(--accent);
+}
+
+.search::placeholder {
+    color: var(--muted);
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line);
+}
+
+.entry {
+    min-height: 260px;
+    padding: 30px 30px 35px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .2s;
+}
+
+.entry:nth-child(even) {
+    padding-left: 30px;
+    padding-right: 0;
+    border-left: 1px solid var(--line);
+}
+
+.entry:hover .entry-title {
+    color: var(--accent);
+}
+
+.entry-meta {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.entry-title {
+    font-family: var(--serif);
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: normal;
+    line-height: 1.35;
+    margin: 25px 0;
+    transition: .2s;
+}
+
+.entry-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.entry-bottom span:last-child {
+    color: var(--accent);
+}
+
+.empty {
+    display: none;
+    color: var(--muted);
+    padding: 50px 0;
+    font-family: var(--serif);
+    font-size: 23px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 45px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer .footer-title {
+    font-family: "Edge", var(--sans);
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 650px) {
+    nav {
+        padding: 0 5%;
+        height: 62px;
+    }
+
+    .nav-right {
+        gap: 13px;
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 80px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .featured, .archive {
+        padding: 65px 7%;
+    }
+
+    .archive-heading {
+        display: block;
+    }
+
+    .archive-heading p {
+        margin-top: 12px;
+    }
+
+    .toolbar {
+        flex-direction: column-reverse;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .entry {
+        padding: 27px 0 !important;
+        border-left: none !important;
+        min-height: 230px;
+    }
+
+    .entry:nth-child(even) {
+        padding-left: 0;
+    }
+
+    footer {
+        padding: 35px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html" class="brand">DRAVYA.</a>
+
+    <div class="nav-right">
+        <a href="index.html" class="back-link">← FIELD</a>
+        <a href="#archive">ARCHIVE</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="eyebrow">DRAVYA FIELD / AN ONGOING INVESTIGATION</div>
+
+    <h1>WORDS.</h1>
+
+    <div class="subtitle">
+        by the so-called human beings.
+    </div>
+
+    <p class="hero-description">
+        Things humans have said, written, questioned,
+        believed, discovered and imagined.
+
+        An ongoing investigation into the words
+        that make us wonder.
+    </p>
+
+</header>
+
+
+<!-- FEATURED QUOTE -->
+
+<section class="featured">
+
+    <div class="section-label">
+        FEATURED INVESTIGATION / 0001
+    </div>
+
+    <div class="featured-content">
+
+        <blockquote>
+            The electron is a theory we use;
+            it is so useful in understanding the
+            way nature works that we can almost
+            call it real.
+        </blockquote>
+
+        <div class="quote-footer">
+
+            <div class="author">
+                RICHARD P. FEYNMAN
+                <span>PHYSICS / REALITY / SCIENTIFIC MODELS</span>
+            </div>
+
+            <a href="#archive" class="read-link">
+                EXPLORE THE ARCHIVE →
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ARCHIVE -->
+
+<section class="archive" id="archive">
+
+    <div class="section-label">
+        THE COLLECTION / 001
+    </div>
+
+    <div class="archive-heading">
+
+        <h2>THE ARCHIVE.</h2>
+
+        <p>
+            A collection of statements,
+            thoughts and ideas worth
+            investigating.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTERS -->
+
+    <div class="toolbar">
+
+        <div class="filters">
+
+            <button class="filter active" data-filter="all">
+                ALL
+            </button>
+
+            <button class="filter" data-filter="science">
+                SCIENCE
+            </button>
+
+            <button class="filter" data-filter="philosophy">
+                PHILOSOPHY
+            </button>
+
+            <button class="filter" data-filter="humanity">
+                HUMANITY
+            </button>
+
+            <button class="filter" data-filter="literature">
+                LITERATURE
+            </button>
+
+        </div>
+
+        <input
+            type="search"
+            class="search"
+            id="search"
+            placeholder="Search the archive..."
+            aria-label="Search archive"
+        >
+
+    </div>
+
+
+    <!-- ENTRIES -->
+
+    <div class="archive-grid" id="archiveGrid">
+
+        <article class="entry"
+            data-category="science"
+            data-search="electron theory reality richard feynman physics">
+
+            <div class="entry-meta">
+                0001 / SCIENCE / PHYSICS
+            </div>
+
+            <h3 class="entry-title">
+                Can we call an electron real?
+            </h3>
+
+            <div class="entry-bottom">
+                <span>RICHARD P. FEYNMAN</span>
+                <span>INVESTIGATE ↗</span>
+            </div>
+
+        </article>
+
+
+        <article class="entry"
+            data-category="philosophy"
+            data-search="knowledge truth philosophy">
+
+            <div class="entry-meta">
+                0002 / PHILOSOPHY
+            </div>
+
+            <h3 class="entry-title">
+                What does it mean to know something?
+            </h3>
+
+            <div class="entry-bottom">
+                <span>COMING TO THE ARCHIVE</span>
+                <span>SOON</span>
+            </div>
+
+        </article>
+
+
+        <article class="entry"
+            data-category="humanity"
+            data-search="humanity earth civilization existence">
+
+            <div class="entry-meta">
+                0003 / HUMANITY
+            </div>
+
+            <h3 class="entry-title">
+                What does it mean to be human?
+            </h3>
+
+            <div class="entry-bottom">
+                <span>COMING TO THE ARCHIVE</span>
+                <span>SOON</span>
+            </div>
+
+        </article>
+
+
+        <article class="entry"
+            data-category="literature"
+            data-search="language words literature imagination">
+
+            <div class="entry-meta">
+                0004 / LITERATURE
+            </div>
+
+            <h3 class="entry-title">
+                Can words describe everything?
+            </h3>
+
+            <div class="entry-bottom">
+                <span>COMING TO THE ARCHIVE</span>
+                <span>SOON</span>
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="empty" id="empty">
+        Nothing found. Perhaps the words are hiding.
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-title">DRAVYA.</div>
+
+    <p>
+        WORDS — BY THE SO-CALLED HUMAN BEINGS.
+    </p>
+
+    <p>
+        OBSERVE · DISTURB · CREATE
+    </p>
+
+</footer>
+
+
+<!-- SEARCH AND FILTER FUNCTIONALITY -->
+
+<script>
+
+const filters = document.querySelectorAll(".filter");
+const entries = document.querySelectorAll(".entry");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let currentFilter = "all";
+
+function updateArchive() {
+
+    const query = search.value.toLowerCase().trim();
+    let visible = 0;
+
+    entries.forEach(entry => {
+
+        const category = entry.dataset.category;
+        const searchable = entry.dataset.search.toLowerCase()
+            + " " + entry.innerText.toLowerCase();
+
+        const categoryMatch =
+            currentFilter === "all" ||
+            category === currentFilter;
+
+        const searchMatch =
+            searchable.includes(query);
+
+        if (categoryMatch && searchMatch) {
+            entry.style.display = "flex";
+            visible++;
+        } else {
+            entry.style.display = "none";
+        }
+
+    });
+
+    empty.style.display = visible === 0 ? "block" : "none";
+}
+
+filters.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filters.forEach(item =>
+            item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+
+        updateArchive();
+
+    });
+
+});
+
+search.addEventListener("input", updateArchive);
+
+</script>
+
+</body>
+</html>
