@@ -1,0 +1,1601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>Can We Call an Electron Real? — WORDS</title>
+
+<meta name="description" content="The history, science and philosophy of the electron. An investigation by WORDS, DRAVYA FIELD.">
+
+<style>
+
+@font-face {
+    font-family: "Edge";
+    src: url("../assets/fonts/edge.ttf") format("truetype");
+    font-display: swap;
+}
+
+:root {
+    --bg: #080b12;
+    --panel: #101722;
+    --panel2: #141e2b;
+    --text: #e8ebef;
+    --muted: #929eaf;
+    --line: #293444;
+    --orange: #e58c52;
+    --blue: #8caed3;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.8;
+}
+
+a {
+    color: var(--orange);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+::selection {
+    background: var(--orange);
+    color: #080b12;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 70px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: "Edge", sans-serif;
+    font-size: 23px;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* ARTICLE HEADER */
+
+.article-header {
+    padding: 110px 8% 85px;
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.article-header h1 {
+    font-family: "Edge", sans-serif;
+    font-weight: normal;
+    font-size: clamp(48px, 9vw, 105px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    max-width: 1000px;
+}
+
+.deck {
+    font-family: var(--serif);
+    font-size: clamp(21px, 3vw, 29px);
+    color: #b6c0cf;
+    max-width: 750px;
+    margin-top: 30px;
+    line-height: 1.5;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* HERO VISUAL */
+
+.visual {
+    min-height: 390px;
+    padding: 50px 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background:
+    radial-gradient(ellipse at center,
+    rgba(51,93,143,.23),
+    transparent 60%),
+    #090f19;
+}
+
+.visual-inner {
+    width: 100%;
+    max-width: 850px;
+}
+
+.visual-symbol {
+    font-family: var(--serif);
+    font-size: clamp(100px, 20vw, 200px);
+    color: #b4c8e0;
+    line-height: 1;
+    text-shadow: 0 0 60px rgba(112,158,218,.3);
+}
+
+.visual-caption {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* ARTICLE LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 760px);
+    gap: 65px;
+    justify-content: center;
+    padding: 90px 6%;
+}
+
+.toc {
+    position: sticky;
+    top: 35px;
+    align-self: start;
+}
+
+.toc-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 20px;
+}
+
+.toc a {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+}
+
+.toc a:hover {
+    color: white;
+}
+
+.content {
+    min-width: 0;
+}
+
+.content section {
+    margin-bottom: 95px;
+    scroll-margin-top: 40px;
+}
+
+.chapter {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.content h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.content h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: normal;
+    margin: 35px 0 15px;
+}
+
+.content p {
+    color: #c1c8d2;
+    font-size: 15px;
+    margin-bottom: 23px;
+}
+
+.content strong {
+    color: white;
+}
+
+.lead {
+    font-family: var(--serif);
+    font-size: 23px !important;
+    line-height: 1.7;
+    color: #e0e5ec !important;
+}
+
+.note {
+    padding: 25px;
+    background: var(--panel);
+    border-left: 2px solid var(--orange);
+    margin: 35px 0;
+}
+
+.note p {
+    margin-bottom: 0;
+}
+
+.equation {
+    background: #0e1723;
+    padding: 30px 15px;
+    margin: 30px 0;
+    border: 1px solid var(--line);
+    text-align: center;
+    overflow-x: auto;
+}
+
+.equation .formula {
+    color: #e7bd98;
+    font-family: var(--serif);
+    font-size: clamp(20px, 4vw, 32px);
+    white-space: nowrap;
+}
+
+.equation small {
+    color: var(--muted);
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.quote {
+    padding: 35px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 40px 0;
+}
+
+.quote blockquote {
+    font-family: var(--serif);
+    font-size: clamp(25px, 4vw, 39px);
+    line-height: 1.5;
+    color: #e8eaf0;
+}
+
+.quote cite {
+    display: block;
+    margin-top: 20px;
+    color: var(--orange);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 1.5px;
+}
+
+.timeline {
+    border-left: 1px solid var(--line);
+    margin: 40px 0;
+    padding-left: 28px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 37px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+}
+
+.timeline-item .year {
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.timeline-item h3 {
+    margin: 0 0 8px;
+}
+
+.timeline-item p {
+    font-size: 13px;
+}
+
+.source-card {
+    background: var(--panel);
+    padding: 22px;
+    margin: 15px 0;
+    border: 1px solid var(--line);
+}
+
+.source-card .source-type {
+    color: var(--orange);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.source-card h3 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.source-card p {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.source-card a {
+    font-size: 11px;
+}
+
+.conclusion {
+    background: var(--panel);
+    padding: 40px;
+    border: 1px solid var(--line);
+    margin-top: 45px;
+}
+
+.conclusion h2 {
+    color: var(--orange);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 8%;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer strong {
+    font-family: "Edge", sans-serif;
+    letter-spacing: 2px;
+    font-size: 21px;
+}
+
+footer p {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+@media(max-width: 850px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 60px 7%;
+    }
+
+    .toc {
+        position: relative;
+        top: auto;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 20px;
+    }
+
+    .toc a {
+        display: inline-block;
+        margin-right: 15px;
+    }
+
+    .article-header {
+        padding: 80px 7%;
+    }
+
+    .visual {
+        min-height: 270px;
+    }
+
+    .content section {
+        margin-bottom: 70px;
+    }
+}
+
+@media(max-width: 500px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 9px;
+    }
+
+    .article-meta {
+        gap: 12px;
+    }
+
+    .conclusion {
+        padding: 25px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<nav>
+
+    <a href="../index.html" class="brand">DRAVYA.</a>
+
+    <div class="nav-links">
+        <a href="../words.html">← WORDS</a>
+        <a href="../index.html">FIELD</a>
+    </div>
+
+</nav>
+
+
+<header class="article-header">
+
+    <div class="eyebrow">
+        WORDS / INVESTIGATION 0001
+    </div>
+
+    <h1>CAN WE CALL AN ELECTRON REAL?</h1>
+
+    <div class="deck">
+        A journey through the discovery of the electron,
+        the experiments that established it, the theories
+        that describe it, and the human beings who tried
+        to understand it.
+    </div>
+
+    <div class="article-meta">
+        <span>SCIENCE</span>
+        <span>PHYSICS</span>
+        <span>HISTORY</span>
+        <span>PHILOSOPHY</span>
+        <span>DRAVYA FIELD</span>
+    </div>
+
+</header>
+
+
+<div class="visual">
+
+    <div class="visual-inner">
+
+        <div class="visual-symbol">e⁻</div>
+
+        <div class="visual-caption">
+            A PARTICLE / A FIELD / A THEORY / A QUESTION
+        </div>
+
+    </div>
+
+</div>
+
+
+<main class="layout">
+
+
+<!-- TABLE OF CONTENTS -->
+
+<aside class="toc">
+
+    <div class="toc-title">IN THIS INVESTIGATION</div>
+
+    <a href="#opening">The question</a>
+    <a href="#before">Before the electron</a>
+    <a href="#name">The name</a>
+    <a href="#tubes">The glass tubes</a>
+    <a href="#thomson">Thomson's experiment</a>
+    <a href="#measurement">Measuring the electron</a>
+    <a href="#quantum">The quantum revolution</a>
+    <a href="#dirac">Dirac's electron</a>
+    <a href="#today">The electron today</a>
+    <a href="#feynman">Feynman</a>
+    <a href="#conclusion">The question again</a>
+    <a href="#sources">Original sources</a>
+
+</aside>
+
+
+<article class="content">
+
+
+<!-- OPENING -->
+
+<section id="opening">
+
+    <div class="chapter">00 / THE QUESTION</div>
+
+    <h2>What exactly are we talking about?</h2>
+
+    <p class="lead">
+        There is an electron in the atoms around you.
+        There are electrons moving through the wires
+        supplying electricity to your computer.
+        There are electrons interacting with light,
+        participating in chemical bonds and making
+        much of modern technology possible.
+    </p>
+
+    <p>
+        We write it as e⁻. We assign it a mass,
+        a charge and a spin. We build equations around
+        it. We perform experiments with it.
+    </p>
+
+    <p>
+        But where did this idea come from?
+    </p>
+
+    <p>
+        Did somebody look inside an atom and find
+        a tiny particle? Was the electron a mathematical
+        invention? How did a mysterious glow inside
+        a glass tube become one of the foundations
+        of modern physics?
+    </p>
+
+    <p>
+        To answer this, we need to travel backwards.
+        Not to the beginning of the universe, but
+        to a time when electricity was understood
+        through experiments, instruments and competing
+        explanations.
+    </p>
+
+</section>
+
+
+<!-- BEFORE -->
+
+<section id="before">
+
+    <div class="chapter">01 / BEFORE THE ELECTRON</div>
+
+    <h2>Electricity existed before anyone knew what an electron was.</h2>
+
+    <p>
+        Long before 1897, people knew that materials
+        could attract, repel, glow and produce electrical
+        effects. Electricity was not a new phenomenon.
+        What was missing was a convincing microscopic
+        account of what carried electric charge.
+    </p>
+
+    <p>
+        During the nineteenth century, scientists
+        investigated electrolysis, electrical discharge,
+        conduction through gases and the relationship
+        between electricity and matter.
+    </p>
+
+    <p>
+        One important contribution came from Michael
+        Faraday. His laws of electrolysis connected
+        the quantity of chemical change to the amount
+        of electricity passing through an electrolyte.
+    </p>
+
+    <p>
+        This suggested something intriguing:
+        perhaps electricity was not infinitely divisible.
+        Perhaps there was a natural unit associated
+        with chemical combination.
+    </p>
+
+    <p>
+        This question would eventually lead us to
+        an Irish physicist named George Johnstone Stoney.
+    </p>
+
+</section>
+
+
+<!-- NAME -->
+
+<section id="name">
+
+    <div class="chapter">02 / THE NAME</div>
+
+    <h2>Before it became a particle, it was a unit of electricity.</h2>
+
+    <p>
+        In 1874, Stoney discussed the existence of
+        a natural unit of electric charge, drawing
+        on Faraday's laws of electrolysis.
+    </p>
+
+    <p>
+        He later introduced the word
+        <strong>electron</strong> for this unit of
+        electricity. His terminology appeared in
+        his 1891 discussion of the physical units
+        of nature and his 1894 paper,
+        <em>Of the Electron, or Atom of Electricity.</em>
+    </p>
+
+    <p>
+        This is an important historical distinction.
+        Stoney did not experimentally discover the
+        free electron in a cathode-ray tube.
+        He gave a name to a fundamental unit of
+        electric charge.
+    </p>
+
+    <div class="note">
+        <p>
+            <strong>Historical distinction:</strong>
+            Stoney introduced the term electron for
+            a natural unit of electricity. Thomson
+            later provided influential experimental
+            evidence for negatively charged subatomic
+            corpuscles.
+        </p>
+    </div>
+
+    <p>
+        A word had appeared before the experimental
+        particle was established.
+    </p>
+
+</section>
+
+
+<!-- CATHODE RAYS -->
+
+<section id="tubes">
+
+    <div class="chapter">03 / THE EXPERIMENTAL PUZZLE</div>
+
+    <h2>A strange light inside a glass tube.</h2>
+
+    <p class="lead">
+        Imagine a glass tube. Remove most of the air.
+        Place electrodes at opposite ends. Apply
+        a high voltage.
+    </p>
+
+    <p>
+        The tube begins to glow.
+    </p>
+
+    <p>
+        During the nineteenth century, such discharge
+        tubes became important experimental devices.
+        Scientists called the mysterious emissions
+        from the cathode cathode rays.
+    </p>
+
+    <p>
+        Researchers including William Crookes,
+        Heinrich Hertz, Eugen Goldstein, Philipp
+        Lenard, Jean Perrin and others investigated
+        their properties.
+    </p>
+
+    <p>
+        They observed that the rays travelled
+        approximately in straight lines, produced
+        fluorescence, could be deflected by magnetic
+        fields and were associated with negative
+        electric charge.
+    </p>
+
+    <p>
+        But there was a major disagreement.
+    </p>
+
+    <p>
+        Were cathode rays streams of material particles,
+        or were they some kind of wave-like disturbance
+        in the hypothetical luminiferous ether?
+    </p>
+
+    <p>
+        This was not a trivial disagreement. The
+        competing explanations suggested fundamentally
+        different pictures of nature.
+    </p>
+
+    <div class="note">
+        <p>
+            The experimental story was collective.
+            Thomson did not begin with an empty
+            laboratory and discover everything
+            independently. He worked within decades
+            of investigations by other scientists.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- THOMSON -->
+
+<section id="thomson">
+
+    <div class="chapter">04 / 1897</div>
+
+    <h2>J. J. Thomson and the corpuscles.</h2>
+
+    <p>
+        At the Cavendish Laboratory in Cambridge,
+        Joseph John Thomson investigated the nature
+        of cathode rays.
+    </p>
+
+    <p>
+        On 30 April 1897, he presented his findings
+        to the Royal Institution. Later that year,
+        his paper <em>Cathode Rays</em> appeared
+        in the Philosophical Magazine.
+    </p>
+
+    <p>
+        His objective was not simply to produce
+        a glow in a tube. He wanted to understand
+        what the rays actually consisted of.
+    </p>
+
+    <h3>What did Thomson measure?</h3>
+
+    <p>
+        Thomson investigated how the rays behaved
+        under electric and magnetic fields.
+        A charged particle moving through an
+        electromagnetic field experiences a force.
+        Its trajectory therefore provides information
+        about its charge and motion.
+    </p>
+
+    <p>
+        In simplified terms, the Lorentz force is:
+    </p>
+
+    <div class="equation">
+        <div class="formula">
+            F = q(E + v × B)
+        </div>
+        <small>THE LORENTZ FORCE LAW</small>
+    </div>
+
+    <p>
+        Here, q is electric charge, E is the electric
+        field, v is velocity and B is the magnetic field.
+    </p>
+
+    <p>
+        By studying the deflection of cathode rays,
+        Thomson determined their charge-to-mass ratio.
+    </p>
+
+    <div class="equation">
+        <div class="formula">
+            e / m
+        </div>
+        <small>MAGNITUDE OF CHARGE DIVIDED BY MASS</small>
+    </div>
+
+    <p>
+        His experiments gave a value indicating that
+        the cathode-ray particles had an extraordinarily
+        large charge-to-mass ratio compared with
+        hydrogen ions.
+    </p>
+
+    <p>
+        He also investigated different gases and
+        electrode materials. The consistency of the
+        results supported the idea that these
+        negatively charged corpuscles were common
+        constituents of matter, rather than peculiar
+        products of one particular material.
+    </p>
+
+    <p>
+        Thomson concluded that cathode rays were
+        streams of negatively charged material
+        particles. He called them corpuscles.
+    </p>
+
+    <div class="note">
+        <p>
+            <strong>What was established?</strong>
+            Thomson's work provided powerful experimental
+            evidence for negatively charged particles
+            smaller than atoms. He measured their
+            charge-to-mass ratio, not their individual
+            charge and mass separately.
+        </p>
+    </div>
+
+    <p>
+        This is why October 1897 is conventionally
+        remembered as the discovery of the electron.
+    </p>
+
+</section>
+
+
+<!-- MILLINKAN -->
+
+<section id="measurement">
+
+    <div class="chapter">05 / MEASURING THE INVISIBLE</div>
+
+    <h2>How much charge does an electron carry?</h2>
+
+    <p>
+        Thomson had determined the ratio of charge
+        to mass. But to obtain the individual
+        quantities, physicists needed another
+        measurement.
+    </p>
+
+    <p>
+        Enter Robert Andrews Millikan.
+    </p>
+
+    <p>
+        Working with charged oil droplets, Millikan
+        developed a method to investigate the
+        elementary electric charge.
+    </p>
+
+    <p>
+        Tiny droplets were introduced into an
+        experimental chamber. Their motion under
+        gravity and applied electric fields could
+        be observed. By balancing forces, the
+        electrical charge carried by a droplet
+        could be estimated.
+    </p>
+
+    <p>
+        The measurements showed that droplet charges
+        occurred in multiples of a fundamental
+        unit.
+    </p>
+
+    <div class="equation">
+        <div class="formula">
+            q = n e
+        </div>
+        <small>CHARGE QUANTIZATION / n IS AN INTEGER</small>
+    </div>
+
+    <p>
+        With the elementary charge measured and
+        Thomson's charge-to-mass ratio available,
+        the electron's mass could be determined.
+    </p>
+
+    <p>
+        This is a beautiful example of how physics
+        progresses: one experiment supplies a
+        measurement, another supplies a missing
+        quantity, and together they reveal something
+        neither could establish alone.
+    </p>
+
+</section>
+
+
+<!-- QUANTUM -->
+
+<section id="quantum">
+
+    <div class="chapter">06 / THE QUANTUM REVOLUTION</div>
+
+    <h2>The electron refused to remain a classical particle.</h2>
+
+    <p>
+        By the beginning of the twentieth century,
+        the electron had become an essential part
+        of atomic physics.
+    </p>
+
+    <p>
+        But another question emerged: how does an
+        electron behave?
+    </p>
+
+    <p>
+        Classical mechanics offered a familiar picture.
+        A particle had a position, velocity and
+        trajectory. It could be imagined as a tiny
+        object moving through space.
+    </p>
+
+    <p>
+        Quantum physics challenged that intuition.
+    </p>
+
+    <h3>De Broglie and matter waves</h3>
+
+    <p>
+        In 1924, Louis de Broglie proposed that
+        particles of matter also possess wave-like
+        properties.
+    </p>
+
+    <div class="equation">
+        <div class="formula">
+            λ = h / p
+        </div>
+        <small>DE BROGLIE WAVELENGTH</small>
+    </div>
+
+    <p>
+        A particle with momentum p is associated
+        with a wavelength λ, where h is Planck's
+        constant.
+    </p>
+
+    <h3>Davisson and Germer</h3>
+
+    <p>
+        In 1927, Clinton Davisson and Lester Germer
+        observed electron diffraction from a crystal.
+        The experiment demonstrated that electrons
+        could produce wave-interference phenomena.
+    </p>
+
+    <p>
+        The electron was not adequately described
+        by the classical picture of a miniature
+        billiard ball.
+    </p>
+
+    <p>
+        Its quantum behaviour required a different
+        mathematical framework.
+    </p>
+
+</section>
+
+
+<!-- DIRAC -->
+
+<section id="dirac">
+
+    <div class="chapter">07 / 1928</div>
+
+    <h2>Paul Dirac and the relativistic electron.</h2>
+
+    <p>
+        Quantum mechanics had developed rapidly
+        during the 1920s. But combining it consistently
+        with special relativity remained a major
+        challenge.
+    </p>
+
+    <p>
+        Paul Dirac approached this problem by
+        constructing a relativistic equation for
+        the electron.
+    </p>
+
+    <p>
+        In 1928, he published
+        <em>The Quantum Theory of the Electron</em>
+        in the Proceedings of the Royal Society.
+    </p>
+
+    <p>
+        The resulting Dirac equation is one of
+        the foundational equations of modern
+        theoretical physics.
+    </p>
+
+    <div class="equation">
+        <div class="formula">
+            (iℏγ<sup>μ</sup>∂<sub>μ</sub> − mc)ψ = 0
+        </div>
+        <small>DIRAC EQUATION — COVARIANT FORM</small>
+    </div>
+
+    <p>
+        This compact expression combines quantum
+        mechanics and special relativity in a
+        description of spin-½ particles.
+    </p>
+
+    <p>
+        The mathematical structure also pointed
+        towards the existence of antiparticles.
+        The positron, the electron's antiparticle,
+        was experimentally discovered by Carl
+        Anderson in 1932.
+    </p>
+
+    <p>
+        The electron was no longer simply a
+        negatively charged particle in an atom.
+        It had become a central object in a much
+        deeper mathematical description of nature.
+    </p>
+
+</section>
+
+
+<!-- TODAY -->
+
+<section id="today">
+
+    <div class="chapter">08 / THE ELECTRON TODAY</div>
+
+    <h2>So what is an electron according to modern physics?</h2>
+
+    <p>
+        In the Standard Model of particle physics,
+        the electron belongs to the lepton family.
+        It is an elementary particle with spin ½
+        and electric charge −e.
+    </p>
+
+    <p>
+        It is not made of smaller known constituents.
+        No internal structure has been established
+        experimentally.
+    </p>
+
+    <p>
+        Its properties are measured with extraordinary
+        precision.
+    </p>
+
+    <div class="equation">
+        <div class="formula">
+            m<sub>e</sub> ≈ 9.109 × 10<sup>−31</sup> kg
+        </div>
+        <small>ELECTRON MASS / 2022 CODATA</small>
+    </div>
+
+    <div class="equation">
+        <div class="formula">
+            e = 1.602176634 × 10<sup>−19</sup> C
+        </div>
+        <small>ELEMENTARY CHARGE / EXACT SI VALUE</small>
+    </div>
+
+    <p>
+        But there is another way to understand the
+        electron that goes beyond the classical
+        particle picture.
+    </p>
+
+    <h3>The electron field</h3>
+
+    <p>
+        In quantum field theory, the electron is
+        described through a quantum field that
+        extends throughout space.
+    </p>
+
+    <p>
+        An electron is understood as an excitation
+        of this field. The field is not simply a
+        cloud of tiny electrons waiting at every
+        point in space. It is a quantum object
+        whose excitations and interactions are
+        described by the mathematical framework
+        of quantum field theory.
+    </p>
+
+    <p>
+        Quantum electrodynamics, or QED, describes
+        interactions between charged matter and
+        the electromagnetic field. Its predictions
+        have been tested to extraordinary precision.
+    </p>
+
+    <div class="note">
+        <p>
+            <strong>Important:</strong>
+            The electron field is a modern theoretical
+            description, not evidence that the electron
+            is imaginary. The mathematical framework
+            is supported by extensive experimental
+            evidence.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- FEYNMAN -->
+
+<section id="feynman">
+
+    <div class="chapter">09 / A PHYSICIST WALKS INTO A PHILOSOPHY CLASS</div>
+
+    <h2>Richard Feynman and the question of reality.</h2>
+
+    <p>
+        We have travelled from nineteenth-century
+        glass tubes to quantum fields. Now let's
+        return to the sentence that started this
+        investigation.
+    </p>
+
+    <p>
+        Richard Phillips Feynman was an American
+        theoretical physicist, a Nobel laureate
+        in Physics in 1965, and one of the most
+        influential contributors to the development
+        of quantum electrodynamics.
+    </p>
+
+    <p>
+        But this particular statement did not come
+        from one of his technical research papers.
+    </p>
+
+    <p>
+        It comes from his autobiographical book,
+        <em>Surely You're Joking, Mr. Feynman!</em>,
+        published in 1985 with Ralph Leighton.
+    </p>
+
+    <p>
+        In a chapter about judging books by their
+        covers, Feynman describes attending a
+        philosophy seminar discussing Alfred
+        North Whitehead's idea of an
+        "essential object".
+    </p>
+
+    <p>
+        The professor asked whether an electron
+        was an essential object.
+    </p>
+
+    <p>
+        Feynman, who admitted that he had not read
+        the book under discussion, tried to
+        understand the question by introducing
+        a much more ordinary object.
+    </p>
+
+    <p>
+        A brick.
+    </p>
+
+    <p>
+        What makes a brick a brick? Is it an
+        individual object? Is it the common
+        character shared by all bricks? Or is
+        it an idea constructed in our minds?
+    </p>
+
+    <p>
+        Feynman used the analogy to explain
+        how theoretical constructs help us
+        understand things that we do not
+        directly inspect in their entirety.
+    </p>
+
+    <div class="quote">
+
+        <blockquote>
+            The electron is a theory that we use;
+            it is so useful in understanding the way
+            nature works that we can almost call it real.
+        </blockquote>
+
+        <cite>
+            RICHARD P. FEYNMAN — SURELY YOU'RE JOKING,
+            MR. FEYNMAN! (1985), P. 70
+        </cite>
+
+    </div>
+
+    <p>
+        What was he really saying?
+    </p>
+
+    <p>
+        Feynman was discussing the relationship
+        between an explanatory theory and the
+        reality it helps us understand.
+    </p>
+
+    <p>
+        His analogy is philosophical, not a
+        denial of the experimental evidence
+        for electrons.
+    </p>
+
+    <p>
+        The electron has a remarkable history
+        of experimental confirmation. But our
+        description of its nature is still
+        mediated by mathematical models.
+    </p>
+
+    <p>
+        We should not confuse the map with the
+        territory. Neither should we assume
+        that because something is described
+        mathematically, it is therefore imaginary.
+    </p>
+
+    <p>
+        That tension is what makes Feynman's
+        statement interesting.
+    </p>
+
+</section>
+
+
+<!-- CONCLUSION -->
+
+<section id="conclusion">
+
+    <div class="chapter">10 / THE QUESTION AGAIN</div>
+
+    <h2>Can we call an electron real?</h2>
+
+    <p class="lead">
+        A name was proposed. An experiment
+        provided evidence. Measurements gave
+        it numerical properties. Quantum mechanics
+        changed how we described its behaviour.
+        Quantum field theory changed how we
+        formulate the description itself.
+    </p>
+
+    <p>
+        Across more than a century, the electron
+        has remained one of the most successful
+        and extensively tested entities in physics.
+    </p>
+
+    <p>
+        We cannot simply point to an electron
+        in the same way we point to a football.
+        Its behaviour is quantum mechanical,
+        and the meaning of measurement at that
+        scale is not classical.
+    </p>
+
+    <p>
+        But electrons leave measurable effects.
+        They carry charge, transfer energy,
+        interfere, scatter, interact and participate
+        in the structure of matter.
+    </p>
+
+    <p>
+        Our descriptions are theories.
+        Our equations are mathematical structures.
+        Our experiments are encounters with nature.
+    </p>
+
+    <p>
+        Perhaps the most interesting part is
+        that our understanding keeps changing
+        while the phenomena continue to confront us.
+    </p>
+
+    <div class="conclusion">
+
+        <h2>THE FINAL THOUGHT.</h2>
+
+        <p>
+            We began with a question about an
+            electron. We ended up investigating
+            something much larger: how human
+            beings construct knowledge about
+            a universe that existed long before
+            we began describing it.
+        </p>
+
+        <p>
+            The electron was not invented in
+            1897. Our experimental and theoretical
+            understanding of it was built, tested
+            and revised.
+        </p>
+
+        <p>
+            And that is perhaps the most human
+            part of this entire story.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ORIGINAL SOURCES -->
+
+<section id="sources">
+
+    <div class="chapter">11 / REFERENCES & READING</div>
+
+    <h2>Go to the original documents.</h2>
+
+    <p>
+        This investigation draws on original research,
+        historical documents and institutional
+        scientific references. The original publications
+        are the starting points for independent reading.
+    </p>
+
+
+    <div class="source-card">
+
+        <div class="source-type">PRIMARY PAPER / 1897</div>
+
+        <h3>J. J. Thomson — Cathode Rays</h3>
+
+        <p>
+            Philosophical Magazine, Series 5,
+            Volume 44, pages 293–316.
+        </p>
+
+        <a href="https://doi.org/10.1080/14786449708621070"
+           target="_blank" rel="noopener">
+            Original publication ↗
+        </a>
+        <br>
+        <a href="https://web2.lemoyne.edu/~giunta/thomson1897.html"
+           target="_blank" rel="noopener">
+            Read the paper transcription ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">PRIMARY PAPER / 1894</div>
+
+        <h3>G. Johnstone Stoney — Of the "Electron," or Atom of Electricity</h3>
+
+        <p>
+            Philosophical Magazine, Series 5,
+            Volume 38, pages 418–420.
+        </p>
+
+        <a href="https://doi.org/10.1080/14786449408620653"
+           target="_blank" rel="noopener">
+            Original publication ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">ORIGINAL BOOK / 1895</div>
+
+        <h3>H. A. Lorentz — Versuch einer Theorie...</h3>
+
+        <p>
+            Early theoretical treatment of electromagnetic
+            and optical phenomena using charged constituents
+            of matter.
+        </p>
+
+        <a href="https://archiv.ub.uni-marburg.de/eb/2021/0037/"
+           target="_blank" rel="noopener">
+            Digitised historical edition ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">PRIMARY PAPER / 1911</div>
+
+        <h3>R. A. Millikan — The Isolation of an Ion</h3>
+
+        <p>
+            Physical Review, Series I, Volume 32,
+            pages 349–397.
+        </p>
+
+        <a href="https://authors.library.caltech.edu/records/c4xaf-k2f12"
+           target="_blank" rel="noopener">
+            Caltech open repository and paper ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">PRIMARY PAPER / 1928</div>
+
+        <h3>P. A. M. Dirac — The Quantum Theory of the Electron</h3>
+
+        <p>
+            Proceedings of the Royal Society A,
+            Volume 117, pages 610–624.
+            DOI: 10.1098/rspa.1928.0023.
+        </p>
+
+        <a href="https://www.math.ucsd.edu/~nwallach/Dirac1928.pdf"
+           target="_blank" rel="noopener">
+            Read original paper PDF ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">NOBEL LECTURE / 1937</div>
+
+        <h3>Clinton Davisson — The Discovery of Electron Waves</h3>
+
+        <p>
+            Nobel lecture, 13 December 1937.
+        </p>
+
+        <a href="https://www.nobelprize.org/uploads/2018/06/davisson-lecture.pdf"
+           target="_blank" rel="noopener">
+            Read Nobel lecture PDF ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">BOOK / 1985</div>
+
+        <h3>Richard P. Feynman and Ralph Leighton</h3>
+
+        <p>
+            Surely You're Joking, Mr. Feynman!
+            W. W. Norton, 1985. The quotation discussed
+            in this article appears on page 70.
+        </p>
+
+        <a href="https://books.google.com/books?id=ZRoF9aN8qjAC"
+           target="_blank" rel="noopener">
+            Book bibliographic record ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">SCIENTIFIC REFERENCE / 2022 CODATA</div>
+
+        <h3>National Institute of Standards and Technology</h3>
+
+        <p>
+            Recommended values of fundamental physical
+            constants, including electron mass and
+            elementary charge.
+        </p>
+
+        <a href="https://physics.nist.gov/cuu/Constants/"
+           target="_blank" rel="noopener">
+            NIST constants database ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">HISTORICAL ANALYSIS</div>
+
+        <h3>Stanford Encyclopedia of Philosophy</h3>
+
+        <p>
+            Experiment in Physics — Evidence for a New
+            Entity: J. J. Thomson and the Electron.
+        </p>
+
+        <a href="https://plato.stanford.edu/entries/physics-experiment/app7.html"
+           target="_blank" rel="noopener">
+            Read historical analysis ↗
+        </a>
+
+    </div>
+
+
+    <div class="source-card">
+
+        <div class="source-type">HISTORICAL ANALYSIS</div>
+
+        <h3>American Physical Society</h3>
+
+        <p>
+            October 1897: The Discovery of the Electron.
+        </p>
+
+        <a href="https://www.aps.org/apsnews/2000/10/discovery-of-the-electron"
+           target="_blank" rel="noopener">
+            Read historical account ↗
+        </a>
+
+    </div>
+
+
+</section>
+
+
+</article>
+
+</main>
+
+
+<footer>
+
+    <strong>DRAVYA.</strong>
+
+    <p>WORDS — BY THE SO-CALLED HUMAN BEINGS.</p>
+
+    <p>OBSERVE · DISTURB · CREATE</p>
+
+</footer>
+
+
+</body>
+</html>
